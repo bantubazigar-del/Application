@@ -19,3 +19,4 @@ View your app in AI Studio: https://ai.studio/apps/b32e2089-93ff-44f1-93b1-d7a6f
 3. Run the app:
    `npm run dev`
 # bantu-k
+# bantu
