@@ -1,0 +1,50 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "User profile and role information",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "email": { "type": "string", "format": "email" },
+        "name": { "type": "string" },
+        "role": { "type": "string", "enum": ["student", "mentor", "parent", "hod", "gatekeeper"] }
+      },
+      "required": ["uid", "email", "role"]
+    },
+    "Application": {
+      "title": "Application",
+      "description": "College application form and approval status",
+      "type": "object",
+      "properties": {
+        "studentId": { "type": "string" },
+        "studentName": { "type": "string" },
+        "studentEmail": { "type": "string" },
+        "reason": { "type": "string" },
+        "status": { "type": "string", "enum": ["pending_mentor", "pending_parent", "pending_hod", "approved", "rejected"] },
+        "mentorId": { "type": "string" },
+        "mentorName": { "type": "string" },
+        "mentorApproved": { "type": "boolean" },
+        "parentId": { "type": "string" },
+        "parentName": { "type": "string" },
+        "parentApproved": { "type": "boolean" },
+        "hodId": { "type": "string" },
+        "hodName": { "type": "string" },
+        "hodApproved": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["studentId", "studentName", "reason", "status", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "User profiles"
+    },
+    "/applications/{applicationId}": {
+      "schema": "Application",
+      "description": "College applications"
+    }
+  }
+}

@@ -1,0 +1,37 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: 'Helvetica Neue', Arial, sans-serif;
+  --color-brand: #2b6cb0;
+  --color-brand-dark: #2c5282;
+  --color-success: #48bb78;
+  --color-danger: #e53e3e;
+  --color-surface: #ffffff;
+  --color-bg: #f0f2f5;
+  --color-border: #e2e8f0;
+  --color-ink: #1a202c;
+  --color-muted: #718096;
+}
+
+@layer base {
+  body {
+    @apply bg-bg text-ink font-sans;
+    background-image: radial-gradient(#cbd5e0 1px, transparent 1px);
+    background-size: 20px 20px;
+    background-attachment: fixed;
+  }
+}
+
+@layer components {
+  .geometric-card {
+    @apply bg-surface rounded-lg border border-border shadow-sm p-6;
+  }
+  
+  .geometric-badge {
+    @apply text-[11px] uppercase font-bold px-2 py-1 rounded bg-blue-50 text-brand-dark inline-block;
+  }
+
+  .interface {
+    @apply bg-white text-ink border border-border rounded-lg shadow-md p-4;
+  }
+}
